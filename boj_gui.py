@@ -79,7 +79,10 @@ class App:
         panes.pack(fill="both", expand=True, padx=10, pady=4)
 
         in_frame = ttk.Frame(panes)
-        ttk.Label(in_frame, text="입력  (Ctrl+Enter: 실행)").pack(anchor="w")
+        in_header = ttk.Frame(in_frame)
+        in_header.pack(fill="x")
+        ttk.Label(in_header, text="입력  (Ctrl+Enter: 실행)").pack(side="left")
+        ttk.Button(in_header, text="비우기", command=self.clear_input).pack(side="right")
         self.input_text = ScrolledText(in_frame, font=FONT, undo=True, wrap="none")
         self.input_text.pack(fill="both", expand=True)
         self.input_text.bind("<Control-Return>", self.on_ctrl_enter)
@@ -134,6 +137,13 @@ class App:
             self.num_entry.focus_set()
             return None
         return num
+
+    def clear_input(self) -> None:
+        # undo=True 이므로 실수로 지워도 입력칸에서 Ctrl+Z 로 되돌릴 수 있음
+        self.input_text.edit_separator()
+        self.input_text.delete("1.0", "end")
+        self.input_text.edit_separator()
+        self.input_text.focus_set()
 
     def on_ctrl_enter(self, event) -> str:
         self.on_go()
