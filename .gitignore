@@ -2,3 +2,4 @@ build/
 *.exe
 .vscode
 __pycache__
+CONTRIBUTING.md
